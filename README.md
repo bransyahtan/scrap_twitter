@@ -1,10 +1,6 @@
-# Twitter (X) Advanced Search Scraper + MySQL
 
-Program Node.js (JavaScript) untuk scraping data tweet dari **Twitter Advanced Search** berdasarkan kata kunci dan rentang tanggal (`since:` s.d. `until:`), lalu menyimpannya ke database **MySQL**.
-
-## Prasyarat
 - Node.js 20+ (terpasang v24)
-- MySQL Server (XAMPP / Laragon / MySQL lokal) dalam keadaan aktif
+- MySQL dalam keadaan aktif
 
 ## Instalasi
 
@@ -13,7 +9,6 @@ npm install
 npx playwright install chromium
 ```
 
-Salin `.env.example` menjadi `.env`, lalu sesuaikan kredensial MySQL Anda:
 
 ```powershell
 Copy-Item .env.example .env
