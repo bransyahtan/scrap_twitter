@@ -16,7 +16,10 @@ export async function initDb() {
     throw new Error(`Nama database tidak valid: ${database}`);
   }
 
-  const conn = await mysql.createConnection({ host, port, user, password });
+  const isLocalHost = ['localhost', '127.0.0.1', '::1'].includes(host);
+  const authOptions = isLocalHost ? { allowPublicKeyRetrieval: true } : {};
+
+  const conn = await mysql.createConnection({ host, port, user, password, ...authOptions });
   try {
     await conn.query(
       `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
@@ -34,6 +37,7 @@ export async function initDb() {
     charset: 'utf8mb4',
     waitForConnections: true,
     connectionLimit: 5,
+    ...authOptions,
   });
 
   await pool.query(`
