@@ -20,13 +20,12 @@ function addOneDay(dateStr) {
   return date.toISOString().slice(0, 10);
 }
 
-export function buildSearchUrl({ keyword, startDate, endDate, lang }) {
+export function buildSearchUrl({ keyword, startDate, endDate }) {
   // Operator until: di X bersifat eksklusif, jadi tambah 1 hari agar tanggal akhir ikut terambil
-  const parts = [keyword.trim(), `since:${startDate}`, `until:${addOneDay(endDate)}`];
-  if (lang?.trim()) parts.push(`lang:${lang.trim()}`);
+  const query = `${keyword.trim()} since:${startDate} until:${addOneDay(endDate)}`;
 
   const params = new URLSearchParams({
-    q: parts.join(' '),
+    q: query,
     src: 'typed_query',
     f: 'live',
   });
@@ -98,7 +97,6 @@ export async function scrapeTweets({
   keyword,
   startDate,
   endDate,
-  lang,
   maxTweets = null,
   authToken,
   headless = false,
@@ -106,7 +104,7 @@ export async function scrapeTweets({
   onProgress,
 }) {
   const limit = maxTweets || Infinity;
-  const searchUrl = buildSearchUrl({ keyword, startDate, endDate, lang });
+  const searchUrl = buildSearchUrl({ keyword, startDate, endDate });
   const collected = new Map();
 
   const browser = await chromium.launch({

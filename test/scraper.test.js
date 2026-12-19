@@ -18,14 +18,13 @@ test('buildSearchUrl creates Twitter Advanced Search URL with inclusive end date
     keyword: 'kecerdasan buatan',
     startDate: '2026-01-01',
     endDate: '2026-01-31',
-    lang: 'id',
   });
   const parsed = new URL(url);
   assert.equal(parsed.origin, 'https://x.com');
   assert.equal(parsed.pathname, '/search');
   assert.equal(
     parsed.searchParams.get('q'),
-    'kecerdasan buatan since:2026-01-01 until:2026-02-01 lang:id'
+    'kecerdasan buatan since:2026-01-01 until:2026-02-01'
   );
   assert.equal(parsed.searchParams.get('f'), 'live');
 });

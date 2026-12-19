@@ -36,7 +36,6 @@ async function main() {
       (v) => isValidDate(v) && v >= startDate,
       `Tanggal akhir harus valid dan >= ${startDate}.`
     );
-    const lang = (await rl.question('Bahasa (opsional, misal id)           : ')).trim();
     const maxInput = (await rl.question('Maksimal tweet (kosongkan = semua)    : ')).trim();
     const maxTweets = maxInput ? Number(maxInput) : null;
 
@@ -60,7 +59,6 @@ async function main() {
       keyword,
       startDate,
       endDate,
-      lang,
       maxTweets,
       authToken,
       headless,
