@@ -1,6 +1,7 @@
 
 - Node.js 20+ (terpasang v24)
 - MySQL dalam keadaan aktif
+- saran: Filter bahasa jangan digunakan karena banyak tweet singkat dan penggunaan bahasa slang tidak terdeteksi, sehingga tidak terbaca
 
 ## Instalasi
 
